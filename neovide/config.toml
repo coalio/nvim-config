@@ -1,0 +1,2 @@
+# The native Windows frame lets F11 hide and restore the taskbar when maximized.
+frame = "full"
