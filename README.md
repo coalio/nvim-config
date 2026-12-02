@@ -6,10 +6,17 @@
 
 ## Neovide on Windows
 
-Neovide reads its window settings before starting Neovim. Copy the frame setting
-from the [Windows config](neovide/config.toml) into your
-[Neovide config file](https://neovide.dev/config-file.html), then restart Neovide.
-In normal mode, F11 hides the taskbar and title bar, and a second press restores them.
+Neovide reads its [window settings](neovide/config.toml) directly from this checkout
+when `NEOVIDE_CONFIG` points to the tracked file. Run this once in Windows PowerShell
+from the repository root, and again if you move the checkout.
+
+```powershell
+$config = (Get-Item -LiteralPath .\neovide\config.toml -ErrorAction Stop).FullName
+[Environment]::SetEnvironmentVariable('NEOVIDE_CONFIG', $config, 'User')
+```
+
+The next time you open Neovide from the Start menu, F11 in normal mode hides the
+title bar and taskbar. Pressing F11 again restores them.
 
 # Credits
 
